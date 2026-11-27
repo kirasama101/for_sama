@@ -1,60 +1,39 @@
-import { useState, useRef } from 'react';
-import HeroSection from './components/HeroSection';
-import TimelineSection from './components/TimelineSection';
-import LetterSection from './components/LetterSection';
-import ClosingSection from './components/ClosingSection';
+import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import AmbientSky from './components/AmbientSky';
+import GatewayExperience from './components/GatewayExperience';
 
-
-function App() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const handleMusicToggle = () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio('https://kirasama101.github.io/bday-music/song.mp3');
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.3;
-    }
-
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play().catch(() => {
-        console.log('Audio play failed');
-      });
-    }
-    setIsPlaying(!isPlaying);
-  };
-
-  const createConfetti = () => {
-    const colors = ['#ff69b4', '#ffc0cb', '#ff1493', '#db7093', '#ffb6c1', '#ffaed0'];
-    const confettiCount = 50;
-
-    for (let i = 0; i < confettiCount; i++) {
-      setTimeout(() => {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.style.left = `${Math.random() * 100}%`;
-        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
-        confetti.style.animationDuration = `${2.5 + Math.random() * 1}s`;
-        document.body.appendChild(confetti);
-
-        setTimeout(() => {
-          confetti.remove();
-        }, 4000);
-      }, i * 30);
-    }
-  };
+export default function App() {
+  const [motionPaused, setMotionPaused] = useState(false);
+  const shouldLoadAnalytics =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('.vercel.app') ||
+      import.meta.env.VITE_ENABLE_VERCEL_ANALYTICS === 'true');
 
   return (
-    <div className="scroll-smooth">
-      <HeroSection onMusicToggle={handleMusicToggle} isPlaying={isPlaying} />
-      <TimelineSection />
-      <LetterSection />
-      <ClosingSection onConfetti={createConfetti} />
+    <div className="app-shell">
+      <AmbientSky paused={motionPaused} />
+
+      <header className="top-bar">
+        <span className="brand-mark" aria-hidden="true">
+          For Sama
+        </span>
+
+        <button
+          type="button"
+          className="motion-toggle"
+          onClick={() => setMotionPaused((prev) => !prev)}
+        >
+          <span className="motion-toggle__dot" data-paused={motionPaused ? 'true' : 'false'} aria-hidden="true" />
+          <span>{motionPaused ? 'Resume sky motion' : 'Pause sky motion'}</span>
+        </button>
+      </header>
+
+      <main className="main-stage">
+        <GatewayExperience motionPaused={motionPaused} />
+      </main>
+
+      {shouldLoadAnalytics ? <Analytics /> : null}
     </div>
   );
 }
-
-export default App;

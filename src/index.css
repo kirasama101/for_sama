@@ -1,275 +1,824 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@layer base, components;
 
 @layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  body,
-  html,
-  #root {
-    font-family: 'Poppins', sans-serif !important;
+    /* Midnight sky & surfaces */
+    --bg-zenith: #050814;
+    --bg-abyss: #080d20;
+    --bg-horizon: #101836;
+    --surface-card: rgba(12, 18, 42, 0.72);
+    --surface-card-edge: rgba(223, 192, 122, 0.24);
+    --surface-pill: rgba(14, 21, 48, 0.78);
+
+    /* Typography & accent palette */
+    --text-ivory: #f5efe6;
+    --text-parchment: #ddd3c5;
+    --text-lavender: #c5b9e8;
+    --text-lavender-soft: rgba(197, 185, 232, 0.78);
+    --accent-gold: #dfc07a;
+    --accent-gold-strong: #edd296;
+    --accent-gold-glow: rgba(223, 192, 122, 0.28);
+    --accent-lavender-glow: rgba(168, 150, 224, 0.2);
+
+    /* Focus & motion */
+    --focus-ring: #edd296;
+    --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-zenith);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply overflow-x-hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg-zenith);
+    color: var(--text-ivory);
+    line-height: 1.6;
+    overflow-x: hidden;
     overscroll-behavior: none;
   }
 
-  h1,
-  h2,
-  h3,
-  .timeline-title {
-    font-family: 'Great Vibes', cursive !important;
-  }
-
-  * {
+  button,
+  a {
+    font-family: inherit;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: 'Great Vibes', cursive;
-  }
-
-  .font-script {
-    font-family: 'Great Vibes', cursive;
-  }
-
-  .font-body {
-    font-family: 'Poppins', sans-serif;
-  }
-
-  .glass {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
-
-  .text-shadow-glow {
-    text-shadow: 0 0 20px rgba(255, 192, 203, 0.5);
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .gradient-romantic {
-    background: linear-gradient(135deg, #ffeef8 0%, #ffe4f0 25%, #ffd6e8 50%, #ffc9e3 75%, #ffb8dc 100%);
-  }
-
-  .gradient-shimmer {
-    background: linear-gradient(135deg,
-        rgba(255, 238, 248, 0.9) 0%,
-        rgba(255, 228, 240, 0.8) 25%,
-        rgba(255, 214, 232, 0.9) 50%,
-        rgba(255, 201, 227, 0.8) 75%,
-        rgba(255, 184, 220, 0.9) 100%);
-    background-size: 200% 200%;
-    animation: shimmer 8s ease infinite;
-  }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-15px);
-    }
-  }
-
-  @keyframes shimmer {
-    0% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes slideDown {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(10px);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.8s ease-out forwards;
-  }
-
-  .animate-slide-down {
-    animation: slideDown 2s ease-in-out infinite;
-  }
-
-  @keyframes shake {
-    0%, 100% {
-      transform: translateX(0);
-    }
-    10%, 30%, 50%, 70%, 90% {
-      transform: translateX(-8px);
-    }
-    20%, 40%, 60%, 80% {
-      transform: translateX(8px);
-    }
-  }
-
-  .animate-shake {
-    animation: shake 0.5s ease-in-out;
-  }
-
-  @keyframes cinematicFadeIn {
-    from {
-      opacity: 0;
-      transform: scale(0.8) translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  .animate-cinematic-fade-in {
-    animation: cinematicFadeIn 1.5s ease-out forwards;
-  }
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
-.sparkle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: white;
+:where(a:any-link, button, [tabindex='-1']):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   App Layout Shell
+   ========================================================================== */
+
+.app-shell,
+.top-bar,
+.main-stage,
+.gateway-frame,
+.stage-panel,
+.letter-card,
+.btn-celestial,
+.motion-toggle,
+.return-trigger {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100dvh;
+  isolation: isolate;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: max(1rem, env(safe-area-inset-top));
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.brand-mark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  color: var(--text-lavender-soft);
+}
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.45rem;
+  padding-inline: 0.9rem;
+  border: 1px solid rgba(197, 185, 232, 0.28);
+  border-radius: 999px;
+  background-color: var(--surface-pill);
+  color: var(--text-lavender);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.motion-toggle:hover {
+  border-color: rgba(223, 192, 122, 0.55);
+  color: var(--text-ivory);
+  background-color: rgba(20, 29, 64, 0.9);
+}
+
+.motion-toggle__dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-  animation: sparkle-twinkle 2s ease-in-out infinite;
+  background-color: var(--accent-gold);
+  transition: opacity 0.25s ease, background-color 0.25s ease;
 }
 
-@keyframes sparkle-twinkle {
+.motion-toggle__dot[data-paused='true'] {
+  background-color: var(--text-lavender);
+  opacity: 0.55;
+}
 
+.main-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(1.5rem, 5dvh, 3.5rem) clamp(2.5rem, 7dvh, 4.5rem);
+  padding-inline: clamp(1rem, 4.5vw, 2rem);
+}
+
+/* ==========================================================================
+   Atmospheric Night Sky & Particles
+   ========================================================================== */
+
+.ambient-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 10%, #10193c 0%, transparent 65%),
+    linear-gradient(180deg, var(--bg-zenith) 0%, var(--bg-abyss) 52%, var(--bg-horizon) 100%);
+}
+
+.sky-wash {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.sky-wash--lavender {
+  inset-block-start: -14%;
+  inset-inline-start: -12%;
+  inline-size: min(72vw, 44rem);
+  block-size: min(72vw, 44rem);
+  background: radial-gradient(circle, rgba(164, 145, 224, 0.16) 0%, rgba(164, 145, 224, 0) 68%);
+}
+
+.sky-wash--gold {
+  inset-block-end: -18%;
+  inset-inline-end: -10%;
+  inline-size: min(68vw, 40rem);
+  block-size: min(68vw, 40rem);
+  background: radial-gradient(circle, rgba(223, 192, 122, 0.12) 0%, rgba(223, 192, 122, 0) 70%);
+}
+
+.sky-wash--horizon {
+  inset-block-start: 40%;
+  inset-inline-start: 50%;
+  inline-size: min(85vw, 56rem);
+  block-size: min(55vw, 34rem);
+  transform: translate(-50%, -35%);
+  background: radial-gradient(ellipse, rgba(128, 118, 196, 0.1) 0%, rgba(128, 118, 196, 0) 72%);
+}
+
+.sky-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, transparent 45%, rgba(3, 5, 14, 0.62) 100%);
+}
+
+.constellation-arcs {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.7;
+}
+
+.sky-star {
+  position: absolute;
+  inline-size: var(--star-size, 2px);
+  block-size: var(--star-size, 2px);
+  border-radius: 50%;
+  opacity: var(--star-opacity, 0.5);
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.sky-star--ivory {
+  background-color: var(--text-ivory);
+  box-shadow: 0 0 6px rgba(245, 239, 230, 0.45);
+}
+
+.sky-star--lavender {
+  background-color: var(--text-lavender);
+  box-shadow: 0 0 8px rgba(197, 185, 232, 0.55);
+}
+
+.sky-star--gold {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(223, 192, 122, 0.55);
+}
+
+.sky-star--glint::before,
+.sky-star--glint::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  background-color: inherit;
+  opacity: 0.65;
+  transform: translate(-50%, -50%);
+}
+
+.sky-star--glint::before {
+  inline-size: calc(var(--star-size, 2px) * 4.2);
+  block-size: 1px;
+}
+
+.sky-star--glint::after {
+  inline-size: 1px;
+  block-size: calc(var(--star-size, 2px) * 4.2);
+}
+
+.sky-particle {
+  position: absolute;
+  inline-size: var(--particle-size, 3px);
+  block-size: var(--particle-size, 3px);
+  border-radius: 50%;
+  opacity: 0.22;
+  transform: translate3d(0, 0, 0);
+}
+
+.sky-particle--lavender {
+  background-color: var(--text-lavender);
+  box-shadow: 0 0 12px rgba(197, 185, 232, 0.5);
+}
+
+.sky-particle--gold {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 12px rgba(223, 192, 122, 0.5);
+}
+
+.sky-particle--ivory {
+  background-color: var(--text-ivory);
+  box-shadow: 0 0 10px rgba(245, 239, 230, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-wash--lavender {
+    animation: nebulaDriftA 22s ease-in-out infinite alternate;
+  }
+
+  .sky-wash--gold {
+    animation: nebulaDriftB 26s ease-in-out infinite alternate;
+  }
+
+  .sky-star {
+    animation: starTwinkle var(--star-duration, 6s) ease-in-out var(--star-delay, 0s) infinite;
+  }
+
+  .sky-particle {
+    animation: particleFloat var(--particle-duration, 18s) ease-in-out var(--particle-delay, 0s) infinite;
+  }
+}
+
+.ambient-sky[data-paused='true'] .sky-wash,
+.ambient-sky[data-paused='true'] .sky-star,
+.ambient-sky[data-paused='true'] .sky-particle {
+  animation-play-state: paused;
+}
+
+@keyframes starTwinkle {
   0%,
   100% {
-    opacity: 0;
-    transform: scale(0);
+    opacity: calc(var(--star-opacity, 0.5) * 0.42);
+    transform: translate3d(-50%, -50%, 0) scale(0.82);
   }
-
   50% {
-    opacity: 1;
-    transform: scale(1);
+    opacity: var(--star-opacity, 0.5);
+    transform: translate3d(-50%, -50%, 0) scale(1.15);
   }
 }
 
-.confetti {
-  position: fixed;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  animation: confetti-fall 3s linear forwards;
-}
-
-@keyframes confetti-fall {
+@keyframes particleFloat {
   0% {
-    transform: translateY(-100vh) rotate(0deg);
-    opacity: 1;
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.8);
+  }
+  25% {
+    opacity: 0.34;
+  }
+  75% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--particle-drift-x, 12px), -64px, 0) scale(1.1);
+  }
+}
+
+@keyframes nebulaDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 20px, 0) scale(1.06);
+  }
+}
+
+@keyframes nebulaDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-24px, -18px, 0) scale(1.05);
+  }
+}
+
+/* ==========================================================================
+   Gateway Frame & Stage Transitions
+   ========================================================================== */
+
+.gateway-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: min(100%, 42rem);
+  text-align: center;
+}
+
+.stage-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-end: clamp(1.5rem, 4dvh, 2.5rem);
+  color: var(--text-lavender-soft);
+}
+
+.stage-indicator__line {
+  inline-size: clamp(1.5rem, 5vw, 2.75rem);
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 192, 122, 0.55), transparent);
+}
+
+.stage-indicator__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.stage-panel {
+  inline-size: 100%;
+}
+
+/* Stage 1 — The Introduction */
+
+.chapter-kicker {
+  margin-block: 0 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--text-lavender);
+}
+
+.intro-heading {
+  margin-block: 0 1.25rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.intro-heading__lead {
+  display: block;
+  margin-block-end: 0.45rem;
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.05rem + 2vw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--text-lavender);
+}
+
+.intro-heading__main {
+  display: block;
+  font-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-ivory);
+}
+
+.age-numeral {
+  font-style: italic;
+  color: var(--accent-gold-strong);
+  text-shadow: 0 0 24px var(--accent-gold-glow);
+}
+
+.intro-subtitle {
+  margin-block: 0 clamp(2rem, 5dvh, 3rem);
+  margin-inline: auto;
+  max-inline-size: 38ch;
+  font-size: clamp(0.975rem, 0.9rem + 0.35vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-parchment);
+  text-wrap: pretty;
+}
+
+.intro-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* Celestial Interactive Buttons & Links */
+
+.btn-celestial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  max-inline-size: 100%;
+  min-block-size: 3.1rem;
+  padding-block: 0.85rem;
+  padding-inline: clamp(1.15rem, 4vw, 2.1rem);
+  border-radius: 999px;
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-cinematic),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s ease,
+    color 0.3s ease;
+}
+
+.btn-celestial--intro {
+  border: 1px solid rgba(223, 192, 122, 0.45);
+  background: linear-gradient(135deg, rgba(20, 29, 64, 0.9), rgba(29, 25, 61, 0.86));
+  color: var(--text-ivory);
+  box-shadow:
+    0 12px 32px rgba(3, 5, 16, 0.55),
+    0 0 0 1px rgba(197, 185, 232, 0.1) inset;
+}
+
+.btn-celestial--intro:hover:not(:disabled) {
+  border-color: var(--accent-gold-strong);
+  background: linear-gradient(135deg, rgba(27, 38, 82, 0.95), rgba(40, 34, 82, 0.92));
+  box-shadow:
+    0 16px 40px rgba(3, 5, 16, 0.7),
+    0 0 28px rgba(223, 192, 122, 0.2);
+}
+
+.btn-celestial__glint {
+  color: var(--accent-gold);
+  font-size: 0.9em;
+  transition: transform 0.35s var(--ease-cinematic);
+}
+
+.btn-celestial--intro:hover:not(:disabled) .btn-celestial__glint {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.btn-celestial--destination {
+  border: 1px solid rgba(237, 210, 150, 0.65);
+  background: linear-gradient(135deg, rgba(223, 192, 122, 0.2), rgba(168, 150, 224, 0.16));
+  color: var(--text-ivory);
+  box-shadow:
+    0 14px 36px rgba(3, 5, 16, 0.6),
+    0 0 26px rgba(223, 192, 122, 0.16);
+}
+
+.btn-celestial--destination:hover {
+  border-color: var(--accent-gold-strong);
+  background: linear-gradient(135deg, rgba(223, 192, 122, 0.3), rgba(168, 150, 224, 0.24));
+  box-shadow:
+    0 18px 44px rgba(3, 5, 16, 0.75),
+    0 0 36px rgba(223, 192, 122, 0.28);
+}
+
+.btn-celestial__arrow {
+  color: var(--accent-gold-strong);
+  transition: transform 0.35s var(--ease-cinematic);
+}
+
+.btn-celestial--destination:hover .btn-celestial__arrow {
+  transform: translateX(4px);
+}
+
+.btn-celestial:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-celestial:hover:not(:disabled) {
+    transform: translateY(-2px);
   }
 
-  100% {
-    transform: translateY(100vh) rotate(720deg);
+  .btn-celestial:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@media (pointer: coarse) {
+  .btn-celestial,
+  .motion-toggle,
+  .return-trigger {
+    min-block-size: 3rem;
+  }
+}
+
+/* ==========================================================================
+   Stage 2 — The Letter & Stage 3 — The Destination
+   ========================================================================== */
+
+.stage-panel--letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.letter-card {
+  position: relative;
+  inline-size: min(100%, 36rem);
+  padding-block: clamp(2rem, 5dvh, 3.25rem);
+  padding-inline: clamp(1.35rem, 5vw, 3rem);
+  border: 1px solid var(--surface-card-edge);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(197, 185, 232, 0.1), transparent 60%),
+    var(--surface-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 28px 70px rgba(2, 4, 12, 0.7),
+    0 0 0 1px rgba(197, 185, 232, 0.08) inset;
+}
+
+.letter-card__ornament {
+  display: flex;
+  justify-content: center;
+  margin-block-end: 0.75rem;
+  color: var(--accent-gold);
+}
+
+.letter-card__star {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.letter-card__heading {
+  margin-block: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-ivory);
+  text-wrap: balance;
+}
+
+.letter-card__rule {
+  inline-size: 4rem;
+  block-size: 1px;
+  margin-block: 1.25rem 1.75rem;
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+.letter-card__body {
+  margin-block: 0;
+  margin-inline: auto;
+  max-inline-size: 36ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.08rem + 0.9vw, 1.68rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-parchment);
+  text-wrap: pretty;
+}
+
+.letter-beat {
+  display: inline;
+}
+
+.destination-reveal {
+  margin-block-start: 2rem;
+}
+
+.destination-reveal[hidden] {
+  display: none;
+}
+
+.destination-reveal__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-end: 1.75rem;
+}
+
+.destination-reveal__divider::before,
+.destination-reveal__divider::after {
+  content: '';
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 185, 232, 0.35), transparent);
+}
+
+.destination-reveal__dot {
+  inline-size: 0.32rem;
+  block-size: 0.32rem;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+}
+
+.return-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-lavender-soft);
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.return-trigger:hover:not(:disabled) {
+  color: var(--accent-gold-strong);
+}
+
+/* ==========================================================================
+   Stage Choreography (Compositor-Only + Reduced Motion Safe)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .chapter-kicker {
+    animation: fadeRise 0.8s var(--ease-cinematic) both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-heading__lead {
+    animation: fadeRise 0.9s var(--ease-cinematic) 0.14s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-heading__main {
+    animation: fadeRise 0.95s var(--ease-cinematic) 0.32s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-subtitle {
+    animation: fadeRise 0.9s var(--ease-cinematic) 0.52s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-cta {
+    animation: fadeRise 0.9s var(--ease-cinematic) 0.72s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel[data-exiting='true'] {
+    animation: stageExit 0.55s var(--ease-cinematic) forwards;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-card {
+    animation: cardUnfold 0.85s var(--ease-cinematic) both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-card__rule {
+    animation: ruleExpand 0.8s var(--ease-cinematic) 0.25s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--1 {
+    animation: beatReveal 0.85s var(--ease-cinematic) 0.3s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--2 {
+    animation: beatReveal 0.85s var(--ease-cinematic) 0.75s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--3 {
+    animation: beatReveal 0.85s var(--ease-cinematic) 1.2s both;
+  }
+
+  .gateway-frame[data-motion-paused='false'] .destination-reveal[data-revealed='true'] {
+    animation: fadeRise 0.85s var(--ease-cinematic) both;
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stageExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+}
+
+@keyframes cardUnfold {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ruleExpand {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes beatReveal {
+  from {
     opacity: 0;
   }
-}
-
-.typewriter {
-  overflow: hidden;
-  border-right: 2px solid rgba(255, 192, 203, 0.75);
-  white-space: nowrap;
-  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-
   to {
-    width: 100%;
+    opacity: 1;
   }
 }
 
-@keyframes blink-caret {
+/* ==========================================================================
+   Forced Colors (Windows High Contrast) Support
+   ========================================================================== */
 
-  from,
-  to {
-    border-color: transparent;
+@media (forced-colors: active) {
+  .ambient-sky {
+    display: none;
   }
 
-  50% {
-    border-color: rgba(255, 192, 203, 0.75);
+  .letter-card,
+  .btn-celestial,
+  .motion-toggle {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
   }
-}
 
-.scroll-smooth {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  .btn-celestial--destination {
+    color: LinkText;
+    border-color: LinkText;
+  }
+
+  .letter-card__rule,
+  .stage-indicator__line {
+    background: CanvasText;
+  }
 }
