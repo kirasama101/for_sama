@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 interface BirthdayExperienceProps {
   motionPaused: boolean;
-  onReturnToGateway: () => void;
 }
 
 interface Milestone {
@@ -59,7 +58,6 @@ function prefersReducedMotion(): boolean {
 
 export default function BirthdayExperience({
   motionPaused,
-  onReturnToGateway,
 }: BirthdayExperienceProps) {
   const [revealedCards, setRevealedCards] = useState<Set<number>>(() => new Set());
   const [letterRevealed, setLetterRevealed] = useState(false);
@@ -74,7 +72,6 @@ export default function BirthdayExperience({
 
   useEffect(() => {
     document.title = 'Happy 22nd Birthday, Sama | For Sama';
-    heroHeadingRef.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -149,21 +146,6 @@ export default function BirthdayExperience({
     heroHeadingRef.current?.focus({ preventScroll: true });
   };
 
-  const handleReturnClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    onReturnToGateway();
-  };
-
   return (
     <div
       className="bday-shell"
@@ -178,7 +160,11 @@ export default function BirthdayExperience({
         aria-labelledby="hero-heading"
       >
         <div className="bday-hero__inner">
-          <div className="bday-ornament bday-enter" style={{ '--enter-delay': '40ms' } as CSSProperties} aria-hidden="true">
+          <div
+            className="bday-ornament bday-enter"
+            style={{ '--enter-delay': '40ms' } as CSSProperties}
+            aria-hidden="true"
+          >
             <span className="bday-ornament__line" />
             <svg viewBox="0 0 24 24" className="bday-ornament__star" fill="none">
               <path
@@ -391,10 +377,6 @@ export default function BirthdayExperience({
                 ✦
               </span>
             </button>
-
-            <a href="/" onClick={handleReturnClick} className="return-trigger">
-              ← Back to the gateway
-            </a>
           </div>
         </div>
       </section>

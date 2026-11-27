@@ -76,7 +76,6 @@
 
 .app-shell,
 .top-bar,
-.main-stage,
 .main-birthday,
 .bday-shell,
 .bday-section,
@@ -85,13 +84,9 @@
 .timeline-marker,
 .section-nav,
 .section-nav__link,
-.brand-link,
-.gateway-frame,
-.stage-panel,
 .letter-card,
 .btn-celestial,
-.motion-toggle,
-.return-trigger {
+.motion-toggle {
   box-sizing: border-box;
 }
 
@@ -101,11 +96,6 @@
   grid-template-rows: auto 1fr;
   min-block-size: 100dvh;
   isolation: isolate;
-  transition: opacity 0.26s var(--ease-cinematic);
-}
-
-.app-shell[data-route-fading='true'] {
-  opacity: 0;
 }
 
 .skip-link:focus-visible {
@@ -142,34 +132,12 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
-.brand-mark,
-.brand-link {
+.brand-mark {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.125rem;
   letter-spacing: 0.04em;
   color: var(--text-lavender-soft);
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-block-size: 2.75rem;
-  padding-inline: 0.25rem;
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.brand-link:hover {
-  color: var(--accent-gold-strong);
-}
-
-.brand-link__arrow {
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: 0.9rem;
-  color: var(--accent-gold);
 }
 
 .section-nav {
@@ -495,44 +463,8 @@
 }
 
 /* ==========================================================================
-   Gateway Frame & Stage Transitions
+   Shared Typography Accents, Buttons & Letter Card
    ========================================================================== */
-
-.gateway-frame {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  inline-size: min(100%, 42rem);
-  text-align: center;
-}
-
-.stage-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-block-end: clamp(1.5rem, 4dvh, 2.5rem);
-  color: var(--text-lavender-soft);
-}
-
-.stage-indicator__line {
-  inline-size: clamp(1.5rem, 5vw, 2.75rem);
-  block-size: 1px;
-  background: linear-gradient(90deg, transparent, rgba(223, 192, 122, 0.55), transparent);
-}
-
-.stage-indicator__label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent-gold);
-}
-
-.stage-panel {
-  inline-size: 100%;
-}
-
-/* Stage 1 — The Introduction */
 
 .chapter-kicker {
   margin-block: 0 0.9rem;
@@ -542,55 +474,11 @@
   color: var(--text-lavender);
 }
 
-.intro-heading {
-  margin-block: 0 1.25rem;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  text-wrap: balance;
-}
-
-.intro-heading__lead {
-  display: block;
-  margin-block-end: 0.45rem;
-  font-style: italic;
-  font-size: clamp(1.5rem, 1.05rem + 2vw, 2.35rem);
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  color: var(--text-lavender);
-}
-
-.intro-heading__main {
-  display: block;
-  font-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  color: var(--text-ivory);
-}
-
 .age-numeral {
   font-style: italic;
   color: var(--accent-gold-strong);
   text-shadow: 0 0 24px var(--accent-gold-glow);
 }
-
-.intro-subtitle {
-  margin-block: 0 clamp(2rem, 5dvh, 3rem);
-  margin-inline: auto;
-  max-inline-size: 38ch;
-  font-size: clamp(0.975rem, 0.9rem + 0.35vw, 1.125rem);
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--text-parchment);
-  text-wrap: pretty;
-}
-
-.intro-cta {
-  display: flex;
-  justify-content: center;
-}
-
-/* Celestial Interactive Buttons & Links */
 
 .btn-celestial {
   position: relative;
@@ -640,7 +528,8 @@
   transition: transform 0.35s var(--ease-cinematic);
 }
 
-.btn-celestial--intro:hover:not(:disabled) .btn-celestial__glint {
+.btn-celestial--intro:hover:not(:disabled) .btn-celestial__glint,
+.btn-celestial--destination:hover:not(:disabled) .btn-celestial__glint {
   transform: rotate(45deg) scale(1.15);
 }
 
@@ -661,20 +550,6 @@
     0 0 36px rgba(223, 192, 122, 0.28);
 }
 
-.btn-celestial__arrow {
-  color: var(--accent-gold-strong);
-  transition: transform 0.35s var(--ease-cinematic);
-}
-
-.btn-celestial--destination:hover .btn-celestial__arrow {
-  transform: translateX(4px);
-}
-
-.btn-celestial:disabled {
-  cursor: wait;
-  opacity: 0.78;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .btn-celestial:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -686,23 +561,10 @@
 }
 
 @media (pointer: coarse) {
-
   .btn-celestial,
-  .motion-toggle,
-  .return-trigger {
+  .motion-toggle {
     min-block-size: 3rem;
   }
-}
-
-/* ==========================================================================
-   Stage 2 — The Letter & Stage 3 — The Destination
-   ========================================================================== */
-
-.stage-panel--letter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
 }
 
 .letter-card {
@@ -753,127 +615,6 @@
   background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
 }
 
-.letter-card__body {
-  margin-block: 0;
-  margin-inline: auto;
-  max-inline-size: 36ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1.08rem + 0.9vw, 1.68rem);
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--text-parchment);
-  text-wrap: pretty;
-}
-
-.letter-beat {
-  display: inline;
-}
-
-.destination-reveal {
-  margin-block-start: 2rem;
-}
-
-.destination-reveal[hidden] {
-  display: none;
-}
-
-.destination-reveal__divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-block-end: 1.75rem;
-}
-
-.destination-reveal__divider::before,
-.destination-reveal__divider::after {
-  content: '';
-  inline-size: 2.5rem;
-  block-size: 1px;
-  background: linear-gradient(90deg, transparent, rgba(197, 185, 232, 0.35), transparent);
-}
-
-.destination-reveal__dot {
-  inline-size: 0.32rem;
-  block-size: 0.32rem;
-  border-radius: 50%;
-  background-color: var(--accent-gold);
-}
-
-.return-trigger {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding-block: 0.4rem;
-  padding-inline: 0.9rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-lavender-soft);
-  font-size: 0.84rem;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  transition: color 0.25s ease;
-}
-
-.return-trigger:hover:not(:disabled) {
-  color: var(--accent-gold-strong);
-}
-
-/* ==========================================================================
-   Stage Choreography (Compositor-Only + Reduced Motion Safe)
-   ========================================================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .chapter-kicker {
-    animation: fadeRise 0.8s var(--ease-cinematic) both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-heading__lead {
-    animation: fadeRise 0.9s var(--ease-cinematic) 0.14s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-heading__main {
-    animation: fadeRise 0.95s var(--ease-cinematic) 0.32s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-subtitle {
-    animation: fadeRise 0.9s var(--ease-cinematic) 0.52s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--intro[data-exiting='false'] .intro-cta {
-    animation: fadeRise 0.9s var(--ease-cinematic) 0.72s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel[data-exiting='true'] {
-    animation: stageExit 0.55s var(--ease-cinematic) forwards;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-card {
-    animation: cardUnfold 0.85s var(--ease-cinematic) both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-card__rule {
-    animation: ruleExpand 0.8s var(--ease-cinematic) 0.25s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--1 {
-    animation: beatReveal 0.85s var(--ease-cinematic) 0.3s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--2 {
-    animation: beatReveal 0.85s var(--ease-cinematic) 0.75s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .stage-panel--letter[data-exiting='false'] .letter-beat--3 {
-    animation: beatReveal 0.85s var(--ease-cinematic) 1.2s both;
-  }
-
-  .gateway-frame[data-motion-paused='false'] .destination-reveal[data-revealed='true'] {
-    animation: fadeRise 0.85s var(--ease-cinematic) both;
-  }
-}
-
 @keyframes fadeRise {
   from {
     opacity: 0;
@@ -886,54 +627,8 @@
   }
 }
 
-@keyframes stageExit {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: translate3d(0, -14px, 0) scale(0.985);
-  }
-}
-
-@keyframes cardUnfold {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes ruleExpand {
-  from {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes beatReveal {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 /* ==========================================================================
-   22nd Birthday Experience (/22)
+   22nd Birthday Experience
    ========================================================================== */
 
 .main-birthday {
@@ -1443,8 +1138,7 @@
     box-shadow: none;
   }
 
-  .btn-celestial--destination,
-  .brand-link {
+  .btn-celestial--destination {
     color: LinkText;
     border-color: LinkText;
   }
@@ -1454,7 +1148,6 @@
   }
 
   .letter-card__rule,
-  .stage-indicator__line,
   .bday-ornament__line {
     background: CanvasText;
   }
