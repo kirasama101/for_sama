@@ -201,9 +201,8 @@ export default function App() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`section-nav__link ${
-                    !supportsScrollTargetGroup && isActive ? 'target-current' : ''
-                  }`}
+                  className={`section-nav__link ${!supportsScrollTargetGroup && isActive ? 'target-current' : ''
+                    }`}
                   aria-current={isActive ? 'true' : undefined}
                   onClick={(event) => handleNavSectionClick(event, item.id)}
                 >
