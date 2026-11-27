@@ -24,11 +24,6 @@ export default function App() {
 
   const navRef = useRef<HTMLElement | null>(null);
 
-  const shouldLoadAnalytics =
-    typeof window !== 'undefined' &&
-    (window.location.hostname.endsWith('.vercel.app') ||
-      import.meta.env.VITE_ENABLE_VERCEL_ANALYTICS === 'true');
-
   // Scrollspy: native scroll-target-group for visual :target-current, paired with
   // IntersectionObserver to keep aria-current and non-supporting browsers in sync.
   useEffect(() => {
@@ -130,7 +125,7 @@ export default function App() {
         <BirthdayExperience motionPaused={motionPaused} />
       </main>
 
-      {shouldLoadAnalytics ? <Analytics /> : null}
+      <Analytics />
     </div>
   );
 }
