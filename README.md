@@ -1,31 +1,30 @@
-# For Sama — One Year Later
+# For Sama — 22nd Birthday Experience
 
-An independent, atmospheric landing gateway connecting a 21st birthday memory to a new 22nd birthday chapter.
+An independent, atmospheric midnight-sky website combining the **"One year later..."** gateway (`/`) and the redesigned **22nd Birthday** experience (`/22`), built on the personal memories and messages from Sama's 21st birthday website.
 
-## Experience Stages
+## Structure
 
-1. **Stage 1 — The Introduction**: Midnight sky greeting with `"One year later..."`, `"And somehow, you're 22 now."`, `"Some things are worth celebrating more than once."`, and the `"There's something waiting for you."` trigger.
-2. **Stage 2 — The Letter**: Smoothly animated personal letter reveal.
-3. **Stage 3 — The Destination**: Configurable final navigation link (`"Take me to my birthday surprise →"`).
+- **`/` — The Gateway**:
+  1. **Stage I · III — Introduction**: `"One year later... And somehow, you're 22 now."`
+  2. **Stage II · III — The Note**: Timed prose reveal (`"Last year, I made you something for 21..."`).
+  3. **Stage III · III — The Transition**: `"Take me to my birthday surprise →"` linking smoothly to the configured destination.
+- **`/22` — Sama's 22nd Birthday**:
+  - **Hero**: `"Sama"`, `"Happy 22nd Birthday, my love"`, and `"Six years of laughter, chaos, and love — and I'd still choose you every single day."`
+  - **Timeline (`#timeline`)**: Preserved 2021–2025 milestones plus 2026 continuation along a celestial constellation spine.
+  - **Letter (`#letter`)**: Personal letter preserved verbatim in an atmospheric midnight glass card.
+  - **Closing (`#closing`)**: `22` centerpiece, closing wishes, `"Replay from the top"`, and `"← Back to the gateway"`.
 
-## Configuration
+## Destination Configuration
 
-Update the 22nd birthday destination URL in either:
-- Environment variable `VITE_BIRTHDAY_DESTINATION_URL` (see [`.env.example`](.env.example)), or
-- `DEFAULT_DESTINATION_URL` in [`src/config/destination.ts`](src/config/destination.ts).
+Keep or override the gateway destination in one central place:
+- `DEFAULT_DESTINATION_URL` in [`src/config/destination.ts`](src/config/destination.ts) (defaults to `'/22'`), or
+- `VITE_BIRTHDAY_DESTINATION_URL` in your environment variables / `.env` (see [`.env.example`](.env.example)).
 
-Optionally configure `VITE_GATEWAY_SITE_URL` / `DEFAULT_GATEWAY_SITE_URL` when attaching a custom domain on Vercel.
-
-## Development
+## Development & Verification
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build & Verify
-
-```bash
 npm run typecheck
 npm run lint
 npm run build
@@ -33,11 +32,11 @@ npm run build
 
 ## Independent Vercel Deployment
 
-Deploy this repository as its own Vercel project (separate from the original 21st birthday repository):
+Deploy this repository as its own independent Vercel project (separate from `Sama-21`):
 
 ```bash
 npx vercel
 npx vercel --prod
 ```
 
-Set `VITE_BIRTHDAY_DESTINATION_URL` in **Project Settings → Environment Variables** whenever your 22nd birthday site URL is finalized, and optionally connect a custom domain in **Project Settings → Domains**.
+SPA rewrites in [`vercel.json`](vercel.json) route `/22` and `/` cleanly to `index.html`.

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { BIRTHDAY_DESTINATION_URL } from '../config/destination';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { BIRTHDAY_DESTINATION_URL, isInternalRoute } from '../config/destination';
 
 export type ExperienceStage = 'intro' | 'letter' | 'destination';
 
 interface GatewayExperienceProps {
   motionPaused: boolean;
+  onEnterDestination?: (url: string) => void;
 }
 
 const STAGE_TITLES: Record<ExperienceStage, string> = {
@@ -47,10 +48,14 @@ function nextFrame(): Promise<void> {
   });
 }
 
-export default function GatewayExperience({ motionPaused }: GatewayExperienceProps) {
+export default function GatewayExperience({
+  motionPaused,
+  onEnterDestination,
+}: GatewayExperienceProps) {
   const [stage, setStage] = useState<ExperienceStage>('intro');
   const [exitingIntro, setExitingIntro] = useState(false);
   const [exitingLetter, setExitingLetter] = useState(false);
+  const [enteringBirthday, setEnteringBirthday] = useState(false);
 
   const introSectionRef = useRef<HTMLElement | null>(null);
   const letterSectionRef = useRef<HTMLElement | null>(null);
@@ -93,7 +98,7 @@ export default function GatewayExperience({ motionPaused }: GatewayExperiencePro
   };
 
   const handleReturnToIntro = async () => {
-    if (exitingLetter || stage === 'intro') return;
+    if (exitingLetter || enteringBirthday || stage === 'intro') return;
 
     setExitingLetter(true);
     await nextFrame();
@@ -105,6 +110,32 @@ export default function GatewayExperience({ motionPaused }: GatewayExperiencePro
     window.requestAnimationFrame(() => {
       introHeadingRef.current?.focus();
     });
+  };
+
+  const handleDestinationClick = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!onEnterDestination || !isInternalRoute(BIRTHDAY_DESTINATION_URL)) {
+      return;
+    }
+
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    if (enteringBirthday || exitingLetter) return;
+
+    setEnteringBirthday(true);
+    setExitingLetter(true);
+    await nextFrame();
+    await waitForExitAnimations(letterSectionRef.current);
+
+    onEnterDestination(BIRTHDAY_DESTINATION_URL);
   };
 
   const isIntroMounted = stage === 'intro';
@@ -221,6 +252,7 @@ export default function GatewayExperience({ motionPaused }: GatewayExperiencePro
               <a
                 href={BIRTHDAY_DESTINATION_URL}
                 className="btn-celestial btn-celestial--destination"
+                onClick={(event) => void handleDestinationClick(event)}
               >
                 <span>Take me to my birthday surprise</span>
                 <span className="btn-celestial__arrow" aria-hidden="true">
@@ -234,7 +266,7 @@ export default function GatewayExperience({ motionPaused }: GatewayExperiencePro
             type="button"
             className="return-trigger"
             onClick={() => void handleReturnToIntro()}
-            disabled={exitingLetter}
+            disabled={exitingLetter || enteringBirthday}
           >
             ← Back to the beginning
           </button>
