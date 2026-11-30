@@ -6,6 +6,7 @@ import BirthdayExperience from './components/BirthdayExperience';
 const BIRTHDAY_NAV_ITEMS = [
   { id: 'hero', label: 'Start' },
   { id: 'timeline', label: 'Timeline' },
+  { id: 'universe', label: 'Stars' },
   { id: 'letter', label: 'Letter' },
   { id: 'closing', label: '22' },
 ] as const;

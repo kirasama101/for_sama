@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { UNIVERSE_MEMORIES } from '../config/universeMemories';
+import UniverseConstellation from './UniverseConstellation';
 
 interface BirthdayExperienceProps {
   motionPaused: boolean;
@@ -296,7 +298,14 @@ export default function BirthdayExperience({
         </div>
       </section>
 
-      {/* Section 3 — Personal Letter */}
+      {/* Section 3 — Interactive Constellation */}
+      <UniverseConstellation
+        id="universe"
+        memories={UNIVERSE_MEMORIES}
+        motionPaused={motionPaused}
+      />
+
+      {/* Section 4 — Personal Letter */}
       <section
         id="letter"
         ref={letterSectionRef}

@@ -143,6 +143,7 @@
 .section-nav {
   scroll-target-group: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
@@ -202,6 +203,13 @@
   }
 
   .motion-toggle__label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell--birthday .section-nav__link {
+    padding-inline: 0.55rem;
     font-size: 0.75rem;
   }
 }
